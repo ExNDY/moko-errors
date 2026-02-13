@@ -26,9 +26,10 @@ jobs:
         with:
           java-version: 17
           distribution: zulu
+      - name: Prebuild library
+        run: ./gradlew publishToMavenLocal
       - name: Publish
-#        gradle configuration cache not supported in https://github.com/gradle-nexus/publish-plugin
-        run: ./gradlew publish --no-configuration-cache
+        run: ./gradlew publishToSonatype closeAndReleaseSonatypeStagingRepository
 
   release:
     name: Create release
